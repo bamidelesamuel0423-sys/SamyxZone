@@ -1,178 +1,28 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SamyxZone Gaming Hub</title>
-
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080c1b"><title>SamyxZone Gaming Hub</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  font-family: Arial, sans-serif;
-  background: #080b19;
-  color: white;
-  text-align: center;
-}
-
-header {
-  padding: 30px 15px;
-  background: linear-gradient(135deg,#171052,#5512a5,#071c42);
-}
-
-header h1 {
-  font-size: 35px;
-  color: #00eaff;
-  margin-bottom: 8px;
-}
-
-header p {
-  color: #ddd;
-}
-
-.container {
-  padding: 20px;
-  max-width: 700px;
-  margin: auto;
-}
-
-.card {
-  background: #151b32;
-  padding: 25px;
-  margin: 20px 0;
-  border-radius: 18px;
-  border: 1px solid #343b63;
-}
-
-button {
-  background: linear-gradient(90deg,#00c6ff,#8a2be2);
-  color: white;
-  border: none;
-  padding: 14px 25px;
-  border-radius: 10px;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 8px;
-}
-
-button:active {
-  transform: scale(.96);
-}
-
-#target {
-  width: 150px;
-  height: 150px;
-  border-radius: 50%;
-  background: #00eaff;
-  display: none;
-  margin: 25px auto;
-  cursor: pointer;
-  box-shadow: 0 0 30px #00eaff;
-}
-
-.score {
-  color: #00eaff;
-  font-size: 24px;
-  font-weight: bold;
-}
-
-footer {
-  padding: 25px;
-  color: #888;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-<h1>🎮 SAMYXZONE</h1>
-<p>YOUR ULTIMATE GAMING DESTINATION</p>
-</header>
-
-<div class="container">
-
-<div class="card">
-<h2>🔥 Welcome to SamyxZone</h2>
-<p>Play games, challenge yourself and compete
-for the highest scores!</p>
-</div>
-
-<div class="card">
-<h2>🎯 Reaction Challenge</h2>
-<p>Tap the glowing circle as quickly as possible.</p>
-
-<p class="score">Score: <span id="score">0</span></p>
-
-<button onclick="startGame()">START GAME</button>
-
-<div id="target" onclick="hitTarget()"></div>
-
-<p id="message">Ready to play?</p>
-</div>
-
-<div class="card">
-<h2>🏆 Coming Soon</h2>
-<p>⚽ Football Challenges</p>
-<p>🏎️ Racing Games</p>
-<p>🐍 Snake Game</p>
-<p>🧠 Brain Challenges</p>
-<p>🏆 Global Leaderboards</p>
-</div>
-
-</div>
-
-<footer>
-© 2026 SamyxZone Gaming Hub
-</footer>
-
+*{box-sizing:border-box}body{margin:0;background:#080c1b;color:#f7f8ff;font-family:Arial,sans-serif}header{text-align:center;padding:25px 12px;background:linear-gradient(120deg,#321078,#092d68)}header h1{margin:0;font-size:clamp(30px,7vw,46px);color:#00e5ff}header p{margin:8px 0 0}.wrap{max-width:950px;width:94%;margin:24px auto}.intro{text-align:center;margin-bottom:22px}.intro p,.card p,.note{color:#b8c2df}.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:15px}.pill,.card,.game{background:#151d38;border:1px solid #34416c;border-radius:18px;padding:17px}.pill b{color:#00e5ff}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:14px}.card{text-align:center}.icon{font-size:42px}.card h2{margin:8px 0}.card p{min-height:40px}button{border:0;border-radius:11px;padding:12px 17px;background:linear-gradient(100deg,#00bfe9,#7952ed);color:white;font-weight:bold;font-size:15px;cursor:pointer;margin:4px}.secondary{background:#29365f}.game{display:none;margin-top:20px;text-align:center}.game.active{display:block}#target{display:none;width:125px;height:125px;border-radius:50%;margin:20px auto;background:#00e5ff;box-shadow:0 0 28px #00e5ff}#memory{display:grid;grid-template-columns:repeat(4,60px);gap:8px;justify-content:center;margin:18px auto}.mem{height:60px;padding:0;font-size:25px;background:#29365f}#snakeCanvas{max-width:100%;background:#050812;border:2px solid #52618e;border-radius:10px;touch-action:none}.pad{display:grid;grid-template-columns:repeat(3,52px);gap:5px;justify-content:center;margin:12px}.pad button{padding:9px 0}#goal{font-size:55px}.choices{display:flex;justify-content:center;flex-wrap:wrap}footer{text-align:center;color:#8290b5;padding:25px}
+</style></head><body>
+<header><h1>👑 SAMYXZONE</h1><p>PLAY • LEARN • COMPETE</p></header>
+<main class="wrap"><section class="intro"><h2>Welcome to your gaming arena</h2><p>Choose a game, beat your best score and have fun!</p></section>
+<div class="stats"><div class="pill">⭐ Total points: <b id="points">0</b></div><div class="pill">🏆 Best reaction: <b id="best">0</b></div></div>
+<section class="grid">
+<div class="card"><div class="icon">🎯</div><h2>Reaction Rush</h2><p>Tap the target as many times as possible in 20 seconds.</p><button onclick="openGame('reaction')">PLAY NOW</button></div>
+<div class="card"><div class="icon">🧠</div><h2>Memory Match</h2><p>Find all matching pairs and test your memory.</p><button onclick="openGame('memoryGame')">PLAY NOW</button></div>
+<div class="card"><div class="icon">🐍</div><h2>Snake Challenge</h2><p>Eat the food and avoid the walls and your tail.</p><button onclick="openGame('snakeGame')">PLAY NOW</button></div>
+<div class="card"><div class="icon">⚽</div><h2>Penalty Shootout</h2><p>Choose a direction and shoot past the goalkeeper.</p><button onclick="openGame('penalty')">PLAY NOW</button></div>
+</section>
+<section id="reaction" class="game"><h2>🎯 Reaction Rush</h2><p class="note">Tap START, then hit the glowing target.</p>Time: <b id="rt">20</b>s · Score: <b id="rs">0</b><br><button onclick="startReaction()">START</button><div id="target" onclick="hit()"></div><p id="rm" class="note">Ready?</p></section>
+<section id="memoryGame" class="game"><h2>🧠 Memory Match</h2><p class="note">Tap two cards to find matching pairs.</p>Moves: <b id="moves">0</b> · Pairs: <b id="pairs">0</b>/8<div id="memory"></div><button onclick="startMemory()">RESTART</button><p id="mm" class="note"></p></section>
+<section id="snakeGame" class="game"><h2>🐍 Snake Challenge</h2><p class="note">Use arrows to eat the food. Avoid collisions.</p>Score: <b id="ss">0</b><br><canvas id="snakeCanvas" width="300" height="300"></canvas><div class="pad"><span></span><button onclick="direction(0,-1)">⬆️</button><span></span><button onclick="direction(-1,0)">⬅️</button><button onclick="direction(0,1)">⬇️</button><button onclick="direction(1,0)">➡️</button></div><button onclick="startSnake()">START / RESTART</button><p id="sm" class="note">Press start to play.</p></section>
+<section id="penalty" class="game"><h2>⚽ Penalty Shootout</h2><p class="note">Choose where to shoot. You have five shots.</p><div id="goal">🥅</div>Goals: <b id="goals">0</b> · Shots left: <b id="left">5</b><div class="choices"><button onclick="shoot('left')">⬅️ LEFT</button><button onclick="shoot('center')">⬆️ CENTER</button><button onclick="shoot('right')">RIGHT ➡️</button></div><p id="pm" class="note">Take your first shot!</p><button class="secondary" onclick="resetPenalty()">RESET</button></section>
+<div style="text-align:center;margin-top:20px"><button class="secondary" onclick="closeGames()">← BACK TO GAME MENU</button></div></main><footer>© 2026 SamyxZone • Play fair and have fun</footer>
 <script>
-let score = 0;
-let playing = false;
-let timer;
-
-function startGame() {
-  score = 0;
-  playing = true;
-
-  document.getElementById("score").textContent = score;
-  document.getElementById("message").textContent =
-    "Tap the glowing circle!";
-
-  document.getElementById("target").style.display = "block";
-
-  moveTarget();
-
-  clearTimeout(timer);
-
-  timer = setTimeout(() => {
-    playing = false;
-    document.getElementById("target").style.display = "none";
-    document.getElementById("message").textContent =
-      "Game over! Your final score: " + score;
-  }, 30000);
-}
-
-function moveTarget() {
-  const target = document.getElementById("target");
-  target.style.background =
-    ["#00eaff","#ff00cc","#aaff00","#ff9900"]
-    [Math.floor(Math.random()*4)];
-}
-
-function hitTarget() {
-  if (!playing) return;
-
-  score++;
-  document.getElementById("score").textContent = score;
-
-  moveTarget();
-}
-</script>
-
-</body>
-  </html>
+let points=+(localStorage.szPoints||0),best=+(localStorage.szBest||0);function refresh(){document.getElementById('points').textContent=points;document.getElementById('best').textContent=best}function award(n){points+=n;localStorage.szPoints=points;refresh()}refresh();
+function openGame(id){closeGames(false);let e=document.getElementById(id);e.classList.add('active');e.scrollIntoView({behavior:'smooth'});if(id==='memoryGame')startMemory();if(id==='penalty')resetPenalty()}
+function closeGames(scroll=true){document.querySelectorAll('.game').forEach(e=>e.classList.remove('active'));stopReaction();stopSnake();if(scroll)window.scrollTo({top:0,behavior:'smooth'})}
+let r=0,rt=20,rTimer;function stopReaction(){clearInterval(rTimer);rTimer=null;document.getElementById('target').style.display='none'}function startReaction(){stopReaction();r=0;rt=20;rs.textContent=0;document.getElementById('rt').textContent=20;rm.textContent='Go!';target.style.display='block';moveTarget();rTimer=setInterval(()=>{rt--;document.getElementById('rt').textContent=rt;if(rt<=0){stopReaction();award(r);if(r>best){best=r;localStorage.szBest=best;refresh()}rm.textContent='Time up! You scored '+r+'.'}},1000)}function moveTarget(){let c=['#00e5ff','#ff4fd8','#a3ff5f','#ffb020'][Math.floor(Math.random()*4)];target.style.background=c;target.style.boxShadow='0 0 28px '+c}function hit(){if(!rTimer)return;r++;rs.textContent=r;moveTarget()}
+let deck=[],first=null,lock=false,m=0,p=0;function startMemory(){let a=['🍉','🚀','🎮','🐯','⚽','👑','🍀','🔥'];deck=[...a,...a].sort(()=>Math.random()-.5);first=null;lock=false;m=p=0;moves.textContent=0;pairs.textContent=0;mm.textContent='Find all eight pairs.';memory.innerHTML='';deck.forEach(v=>{let b=document.createElement('button');b.className='mem';b.textContent='?';b.dataset.v=v;b.onclick=()=>flip(b);memory.appendChild(b)})}function flip(b){if(lock||b.classList.contains('open')||b.classList.contains('matched'))return;b.classList.add('open');b.textContent=b.dataset.v;if(!first){first=b;return}m++;moves.textContent=m;if(first.dataset.v===b.dataset.v){first.classList.add('matched');b.classList.add('matched');first=null;p++;pairs.textContent=p;if(p===8){let n=Math.max(10,100-m*2);award(n);mm.textContent='All pairs found! You earned '+n+' points.'}}else{lock=true;let old=first;first=null;setTimeout(()=>{old.classList.remove('open');old.textContent='?';b.classList.remove('open');b.textContent='?';lock=false},700)}}
+const cv=document.getElementById('snakeCanvas'),cx=cv.getContext('2d');let body=[],d={x:1,y:0},food={x:10,y:10},st,sc=0;function stopSnake(){clearInterval(st);st=null}function direction(x,y){if(x===-d.x&&y===-d.y)return;d={x,y}}function startSnake(){stopSnake();body=[{x:7,y:7},{x:6,y:7},{x:5,y:7}];d={x:1,y:0};sc=0;ss.textContent=0;sm.textContent='Good luck!';newFood();draw();st=setInterval(step,130)}function newFood(){food={x:Math.floor(Math.random()*15),y:Math.floor(Math.random()*15)}}function draw(){cx.fillStyle='#050812';cx.fillRect(0,0,300,300);cx.fillStyle='#ff4d6d';cx.fillRect(food.x*20+2,food.y*20+2,16,16);body.forEach((v,i)=>{cx.fillStyle=i?'#00bcd4':'#9cff57';cx.fillRect(v.x*20+1,v.y*20+1,18,18)})}function step(){let h={x:body[0].x+d.x,y:body[0].y+d.y};if(h.x<0||h.y<0||h.x>=15||h.y>=15||body.some(v=>v.x===h.x&&v.y===h.y)){stopSnake();award(sc);sm.textContent='Game over! Score: '+sc;return}body.unshift(h);if(h.x===food.x&&h.y===food.y){sc++;ss.textContent=sc;newFood()}else body.pop();draw()}document.addEventListener('keydown',e=>{if(e.key.startsWith('Arrow')){e.preventDefault();if(e.key==='ArrowUp')direction(0,-1);if(e.key==='ArrowDown')direction(0,1);if(e.key==='ArrowLeft')direction(-1,0);if(e.key==='ArrowRight')direction(1,0)}});
+let g=0,l=5;function resetPenalty(){g=0;l=5;goals.textContent=0;left.textContent=5;pm.textContent='Take your first shot!'}function shoot(side){if(l<=0)return;let keeper=['left','center','right'][Math.floor(Math.random()*3)];l--;if(side!==keeper){g++;pm.textContent='⚽ GOAL! The keeper dived '+keeper+'.'}else pm.textContent='🧤 Saved! The keeper guessed '+keeper+'.';goals.textContent=g;left.textContent=l;if(!l){award(g*10);pm.textContent+=' Final score '+g+'/5. You earned '+g*10+' points.'}}
+</script></body></html>
