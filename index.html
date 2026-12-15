@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SamyxZone Gaming Hub</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #080b19;
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 30px 15px;
+  background: linear-gradient(135deg,#171052,#5512a5,#071c42);
+}
+
+header h1 {
+  font-size: 35px;
+  color: #00eaff;
+  margin-bottom: 8px;
+}
+
+header p {
+  color: #ddd;
+}
+
+.container {
+  padding: 20px;
+  max-width: 700px;
+  margin: auto;
+}
+
+.card {
+  background: #151b32;
+  padding: 25px;
+  margin: 20px 0;
+  border-radius: 18px;
+  border: 1px solid #343b63;
+}
+
+button {
+  background: linear-gradient(90deg,#00c6ff,#8a2be2);
+  color: white;
+  border: none;
+  padding: 14px 25px;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  margin: 8px;
+}
+
+button:active {
+  transform: scale(.96);
+}
+
+#target {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #00eaff;
+  display: none;
+  margin: 25px auto;
+  cursor: pointer;
+  box-shadow: 0 0 30px #00eaff;
+}
+
+.score {
+  color: #00eaff;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+footer {
+  padding: 25px;
+  color: #888;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>🎮 SAMYXZONE</h1>
+<p>YOUR ULTIMATE GAMING DESTINATION</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>🔥 Welcome to SamyxZone</h2>
+<p>Play games, challenge yourself and compete
+for the highest scores!</p>
+</div>
+
+<div class="card">
+<h2>🎯 Reaction Challenge</h2>
+<p>Tap the glowing circle as quickly as possible.</p>
+
+<p class="score">Score: <span id="score">0</span></p>
+
+<button onclick="startGame()">START GAME</button>
+
+<div id="target" onclick="hitTarget()"></div>
+
+<p id="message">Ready to play?</p>
+</div>
+
+<div class="card">
+<h2>🏆 Coming Soon</h2>
+<p>⚽ Football Challenges</p>
+<p>🏎️ Racing Games</p>
+<p>🐍 Snake Game</p>
+<p>🧠 Brain Challenges</p>
+<p>🏆 Global Leaderboards</p>
+</div>
+
+</div>
+
+<footer>
+© 2026 SamyxZone Gaming Hub
+</footer>
+
+<script>
+let score = 0;
+let playing = false;
+let timer;
+
+function startGame() {
+  score = 0;
+  playing = true;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("message").textContent =
+    "Tap the glowing circle!";
+
+  document.getElementById("target").style.display = "block";
+
+  moveTarget();
+
+  clearTimeout(timer);
+
+  timer = setTimeout(() => {
+    playing = false;
+    document.getElementById("target").style.display = "none";
+    document.getElementById("message").textContent =
+      "Game over! Your final score: " + score;
+  }, 30000);
+}
+
+function moveTarget() {
+  const target = document.getElementById("target");
+  target.style.background =
+    ["#00eaff","#ff00cc","#aaff00","#ff9900"]
+    [Math.floor(Math.random()*4)];
+}
+
+function hitTarget() {
+  if (!playing) return;
+
+  score++;
+  document.getElementById("score").textContent = score;
+
+  moveTarget();
+}
+</script>
+
+</body>
+  </html>
